@@ -1305,7 +1305,7 @@ function deleteChar(charId) {
 
         delete charMatDicts[charId];
 
-        var disableIndex = disabledChars.indexOf(charId);
+        var disableIndex = disabledChars.findIndex(id => String(id) === String(charId));
         if (disableIndex != -1) {
             disabledChars.splice(disableIndex, 1);
         }
@@ -1392,10 +1392,10 @@ async function openModal(e) {
         var charData = data.characters.find(obj => { return obj.id == charId });
 
 
-        if (disabledChars.includes(charId)) {
+        if (isCharDisabled(charId)) {
             this.classList.remove("deselected");
             charData.enabled = true;
-            var index = disabledChars.indexOf(charId);
+            var index = disabledChars.findIndex(id => String(id) === String(charId));
             if (index !== -1) {
                 disabledChars.splice(index, 1);
             }
@@ -6728,7 +6728,7 @@ function isCharCountedInTotals(charId) {
     if (mainDisplay == "Teams") {
         return !!document.getElementById("char_teams_" + charId);
     }
-    if (disabledChars.includes(charId)) {
+    if (isCharDisabled(charId)) {
         return false;
     }
     const el = document.getElementById("char_" + charId);
@@ -6842,7 +6842,7 @@ function calculateRaidCoins() {
         // Characters menu: keep the original behaviour (skip disabled characters only).
         const counted = (mainDisplay == "Teams")
             ? isCharCountedInTotals(charId)
-            : !disabledChars.includes(charId);
+            : !isCharDisabled(charId);
 
         if (counted) {
 
